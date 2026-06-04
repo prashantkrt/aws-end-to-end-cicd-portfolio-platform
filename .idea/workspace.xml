@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="f7bf683a-a70f-4bf2-bff8-05136959b8e4" name="Changes" comment="build execution" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;prashantkrt&quot;
+  }
+}</component>
+  <component name="GithubDefaultAccount">
+    <option name="defaultAccountId" value="e0a6a67b-df07-4443-9365-fcf449caef68" />
+  </component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:prashantkrt/springboot-portfolio-app.git&quot;,
+    &quot;accountId&quot;: &quot;e0a6a67b-df07-4443-9365-fcf449caef68&quot;
+  }
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3Eex03b1keh3fIefxnRE0BdhJmS" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.aws-cicd-springboot-portfolio-app [clean].executor": "Run",
+    "Maven.aws-cicd-springboot-portfolio-app [install].executor": "Run",
+    "Maven.springboot-portfolio-app [clean].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/Users/prashant/Desktop/untitled folder/springboot-portfolio-app-aws-cicd/src/main/webapp",
+    "settings.editor.selected.configurable": "editor.preferences.fonts.default"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/main/webapp" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="aws-cicd-springboot-portfolio-app" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="aws-cicd-springboot-portfolio-app" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.24374.151" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="f7bf683a-a70f-4bf2-bff8-05136959b8e4" name="Changes" comment="" />
+      <created>1780552609478</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1780552609478</updated>
+      <workItem from="1780552612675" duration="1585000" />
+      <workItem from="1780554248409" duration="8994000" />
+      <workItem from="1780567776232" duration="160000" />
+      <workItem from="1780568020267" duration="2555000" />
+    </task>
+    <task id="LOCAL-00001" summary="build execution">
+      <option name="closed" value="true" />
+      <created>1780557369352</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1780557369352</updated>
+    </task>
+    <task id="LOCAL-00002" summary="build execution">
+      <option name="closed" value="true" />
+      <created>1780557524745</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1780557524745</updated>
+    </task>
+    <task id="LOCAL-00003" summary="build execution">
+      <option name="closed" value="true" />
+      <created>1780566741880</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1780566741880</updated>
+    </task>
+    <task id="LOCAL-00004" summary="build execution">
+      <option name="closed" value="true" />
+      <created>1780567033506</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1780567033506</updated>
+    </task>
+    <task id="LOCAL-00005" summary="build execution">
+      <option name="closed" value="true" />
+      <created>1780567535007</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1780567535007</updated>
+    </task>
+    <task id="LOCAL-00006" summary="build execution">
+      <option name="closed" value="true" />
+      <created>1780567797226</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1780567797226</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
+    <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="build execution" />
+    <option name="LAST_COMMIT_MESSAGE" value="build execution" />
+  </component>
+</project>

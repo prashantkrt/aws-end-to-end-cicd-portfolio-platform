@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prashant Kumar Tiwary | Java Backend Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #04070f;
+      --surface:  #0b1120;
+      --lift:     #101828;
+      --border:   rgba(255,255,255,.07);
+      --cyan:     #38bdf8;
+      --emerald:  #34d399;
+      --violet:   #a78bfa;
+      --amber:    #fbbf24;
+      --text:     #f1f5f9;
+      --sub:      #94a3b8;
+      --muted:    #475569;
+      --display:  'Syne', sans-serif;
+      --body:     'Instrument Sans', sans-serif;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── GRID BG ── */
+    body::before {
+      content:'';
+      position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        linear-gradient(rgba(56,189,248,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* ── GLOWS ── */
+    .g1, .g2 {
+      position:fixed; border-radius:50%; pointer-events:none; z-index:0;
+      filter:blur(100px);
+    }
+    .g1 { width:500px; height:500px; background:rgba(56,189,248,.07); top:-120px; left:-120px; }
+    .g2 { width:400px; height:400px; background:rgba(167,139,250,.08); bottom:-100px; right:-100px; }
+
+    .wrap { position:relative; z-index:1; }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed; top:0; inset-inline:0; z-index:200;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 6%; height:64px;
+      background:rgba(4,7,15,.8); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+    }
+    .logo {
+      font-family:var(--display); font-size:.95rem; font-weight:700;
+      color:var(--text); letter-spacing:.04em;
+    }
+    .logo em { color:var(--cyan); font-style:normal; }
+    .nav-links { display:flex; gap:28px; }
+    .nav-links a {
+      font-size:.82rem; color:var(--sub); text-decoration:none;
+      letter-spacing:.04em; transition:color .2s;
+    }
+    .nav-links a:hover { color:var(--cyan); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display:flex; align-items:center;
+      padding: 100px 6% 80px;
+      max-width:1280px; margin:0 auto;
+    }
+    .hero-inner {
+      display:grid; grid-template-columns:1fr auto; gap:64px; align-items:center; width:100%;
+    }
+
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid rgba(52,211,153,.2);
+      background:rgba(52,211,153,.05);
+      padding:5px 14px; border-radius:100px;
+      font-size:.75rem; color:var(--emerald); letter-spacing:.06em;
+      margin-bottom:28px;
+    }
+    .pulse-dot {
+      width:6px; height:6px; border-radius:50%;
+      background:var(--emerald);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}
+      60%{box-shadow:0 0 0 6px rgba(52,211,153,0)}
+    }
+
+    .hero h1 {
+      font-family:var(--display);
+      font-size:clamp(2.8rem,5vw,4.4rem);
+      font-weight:800; line-height:1.08; letter-spacing:-.02em;
+      margin-bottom:22px;
+    }
+    .hero h1 .name-line { display:block; color:var(--text); }
+    .hero h1 .role-line {
+      display:block;
+      background:linear-gradient(100deg, var(--cyan) 0%, var(--violet) 60%, var(--emerald) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+
+    .hero-bio {
+      font-size:1.05rem; color:var(--sub); line-height:1.8;
+      max-width:520px; margin-bottom:36px;
+    }
+
+    .hero-ctas { display:flex; gap:12px; flex-wrap:wrap; }
+
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:12px 24px; border-radius:10px;
+      font-size:.875rem; font-weight:600; text-decoration:none;
+      transition:.22s; font-family:var(--body);
+    }
+    .btn-solid {
+      background:var(--cyan); color:#030712;
+    }
+    .btn-solid:hover { background:#7dd3fc; transform:translateY(-2px); box-shadow:0 8px 28px rgba(56,189,248,.3); }
+    .btn-outline {
+      border:1px solid var(--border); color:var(--sub);
+      background:rgba(255,255,255,.03);
+    }
+    .btn-outline:hover { border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px); }
+
+    /* ── AVATAR CARD ── */
+    .avatar-card {
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:24px; padding:32px 28px;
+      display:flex; flex-direction:column; align-items:center;
+      gap:16px; min-width:220px;
+      box-shadow:0 24px 64px rgba(0,0,0,.4);
+      position:relative; overflow:hidden;
+    }
+    .avatar-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--cyan), var(--violet), var(--emerald));
+    }
+    .avatar-ring {
+      width:96px; height:96px; border-radius:50%;
+      background:linear-gradient(135deg, var(--cyan), var(--violet));
+      padding:2px;
+    }
+    .avatar-inner {
+      width:100%; height:100%; border-radius:50%;
+      background:var(--surface);
+      display:flex; align-items:center; justify-content:center;
+      font-size:2.6rem;
+    }
+    .avatar-name {
+      font-family:var(--display); font-size:.95rem; font-weight:700;
+      color:var(--text); text-align:center; line-height:1.3;
+    }
+    .avatar-tag {
+      font-size:.72rem; color:var(--sub); text-align:center;
+    }
+    .avatar-stat {
+      width:100%; display:flex; flex-direction:column; align-items:center;
+      border-top:1px solid var(--border); padding-top:16px; gap:4px;
+    }
+    .stat-num { font-family:var(--display); font-size:1.5rem; font-weight:800; color:var(--cyan); }
+    .stat-label { font-size:.72rem; color:var(--muted); letter-spacing:.05em; }
+
+    /* ── SECTION WRAPPER ── */
+    .section { padding:80px 6%; max-width:1280px; margin:0 auto; }
+    .sec-label {
+      font-size:.72rem; color:var(--cyan); letter-spacing:.14em; text-transform:uppercase;
+      margin-bottom:10px; font-family:var(--display);
+    }
+    .sec-title {
+      font-family:var(--display); font-size:2rem; font-weight:800;
+      color:var(--text); letter-spacing:-.02em; margin-bottom:44px;
+    }
+    .sec-title span {
+      background:linear-gradient(90deg,var(--cyan),var(--violet));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+
+    /* ── TECH GRID ── */
+    .tech-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:12px;
+    }
+    .tech-chip {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:12px; padding:14px 12px;
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      transition:.25s; cursor:default;
+    }
+    .tech-chip:hover {
+      border-color:rgba(56,189,248,.35);
+      background:rgba(56,189,248,.04);
+      transform:translateY(-3px);
+    }
+    .tech-chip .t-icon { font-size:1.5rem; }
+    .tech-chip .t-name { font-size:.72rem; color:var(--sub); text-align:center; line-height:1.3; }
+
+    /* ── CATEGORY HEADERS ── */
+    .cat-group { margin-bottom:36px; }
+    .cat-header {
+      display:flex; align-items:center; gap:10px;
+      margin-bottom:16px;
+    }
+    .cat-icon { font-size:1rem; }
+    .cat-title { font-size:.8rem; color:var(--sub); letter-spacing:.08em; text-transform:uppercase; font-weight:600; }
+    .cat-line { flex:1; height:1px; background:var(--border); }
+
+    /* ── EXPERIENCE CARDS ── */
+    .exp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .exp-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:16px; padding:28px;
+      position:relative; overflow:hidden; transition:.25s;
+    }
+    .exp-card::after {
+      content:''; position:absolute;
+      top:0; left:0; width:3px; height:100%;
+      background:linear-gradient(to bottom, var(--cyan), var(--violet));
+      opacity:0; transition:.25s;
+    }
+    .exp-card:hover { border-color:rgba(56,189,248,.25); transform:translateY(-3px); }
+    .exp-card:hover::after { opacity:1; }
+    .exp-card .ec-icon { font-size:1.8rem; margin-bottom:14px; }
+    .exp-card h3 {
+      font-family:var(--display); font-size:1rem; font-weight:700;
+      color:var(--text); margin-bottom:10px;
+    }
+    .exp-card p { font-size:.84rem; color:var(--sub); line-height:1.75; }
+    .ec-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+    .ec-tag {
+      font-size:.68rem; padding:3px 10px; border-radius:100px;
+      background:rgba(56,189,248,.08); border:1px solid rgba(56,189,248,.15);
+      color:var(--cyan);
+    }
+
+    /* ── PROJECTS ── */
+    .proj-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; }
+    .proj-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:16px; padding:28px;
+      display:flex; flex-direction:column; gap:12px; transition:.25s;
+    }
+    .proj-card:hover { border-color:rgba(167,139,250,.3); transform:translateY(-3px); box-shadow:0 12px 40px rgba(167,139,250,.08); }
+    .proj-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .proj-icon { font-size:1.6rem; }
+    .proj-link {
+      font-size:.75rem; color:var(--sub);
+      text-decoration:none; border:1px solid var(--border);
+      padding:4px 10px; border-radius:6px; transition:.2s;
+    }
+    .proj-link:hover { border-color:var(--cyan); color:var(--cyan); }
+    .proj-card h3 {
+      font-family:var(--display); font-size:1rem; font-weight:700; color:var(--text);
+    }
+    .proj-card p { font-size:.84rem; color:var(--sub); line-height:1.75; flex:1; }
+    .proj-stack { display:flex; flex-wrap:wrap; gap:6px; }
+    .proj-tag {
+      font-size:.68rem; padding:3px 10px; border-radius:100px;
+      background:rgba(167,139,250,.08); border:1px solid rgba(167,139,250,.15);
+      color:var(--violet);
+    }
+
+    /* ── EDUCATION ── */
+    .edu-card {
+      background:var(--surface); border:1px solid var(--border);
+      border-radius:16px; padding:32px;
+      display:flex; align-items:flex-start; gap:24px;
+    }
+    .edu-icon { font-size:2.2rem; flex-shrink:0; }
+    .edu-body {}
+    .edu-degree {
+      font-family:var(--display); font-size:1.1rem; font-weight:700;
+      color:var(--text); margin-bottom:6px;
+    }
+    .edu-school { font-size:.9rem; color:var(--cyan); margin-bottom:8px; }
+    .edu-desc { font-size:.84rem; color:var(--sub); line-height:1.7; }
+
+    /* ── CONTACT ── */
+    .contact-row {
+      display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start;
+    }
+    .contact-left h3 {
+      font-family:var(--display); font-size:1.5rem; font-weight:800;
+      color:var(--text); margin-bottom:12px;
+    }
+    .contact-left p { font-size:.9rem; color:var(--sub); line-height:1.8; margin-bottom:24px; }
+    .contact-links { display:flex; flex-direction:column; gap:10px; }
+    .cl-item {
+      display:flex; align-items:center; gap:14px;
+      padding:14px 18px; border-radius:12px;
+      background:var(--surface); border:1px solid var(--border);
+      text-decoration:none; color:var(--sub); font-size:.87rem;
+      transition:.22s;
+    }
+    .cl-item:hover { border-color:var(--cyan); color:var(--text); }
+    .cl-item .cl-icon { font-size:1.1rem; }
+
+    .open-box {
+      background:rgba(52,211,153,.04);
+      border:1px solid rgba(52,211,153,.18);
+      border-radius:16px; padding:28px;
+    }
+    .open-box h4 {
+      font-family:var(--display); font-size:.8rem; color:var(--emerald);
+      letter-spacing:.1em; text-transform:uppercase; margin-bottom:18px;
+    }
+    .open-list { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .open-list li {
+      display:flex; align-items:center; gap:10px;
+      font-size:.86rem; color:var(--sub);
+    }
+    .open-list li::before {
+      content:'▸'; color:var(--emerald); font-size:.8rem; flex-shrink:0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top:1px solid var(--border);
+      padding:36px 6%; text-align:center;
+      font-size:.78rem; color:var(--muted);
+    }
+    footer a { color:var(--cyan); text-decoration:none; }
+
+    /* ── FADE IN ── */
+    .fi {
+      opacity:0; transform:translateY(20px);
+      transition:opacity .55s ease, transform .55s ease;
+    }
+    .fi.visible { opacity:1; transform:translateY(0); }
+    .fi:nth-child(2) { transition-delay:.08s; }
+    .fi:nth-child(3) { transition-delay:.16s; }
+    .fi:nth-child(4) { transition-delay:.24s; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px) {
+      .hero-inner { grid-template-columns:1fr; }
+      .avatar-card { flex-direction:row; min-width:unset; }
+      .contact-row { grid-template-columns:1fr; }
+    }
+    @media(max-width:600px) {
+      .nav-links { display:none; }
+      .hero h1 { font-size:2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="g1"></div>
+<div class="g2"></div>
+
+<div class="wrap">
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Prashant<em>.</em></div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1280px;margin:auto;">
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        Open to New Opportunities
+      </div>
+      <h1>
+        <span class="name-line">Prashant Kumar</span>
+        <span class="role-line">Tiwary</span>
+      </h1>
+      <p class="hero-bio">
+        Java Backend Developer &amp; Software Engineer passionate about building <strong style="color:var(--text)">scalable</strong>, <strong style="color:var(--text)">secure</strong>, and <strong style="color:var(--text)">high-performance</strong> systems. Specialising in Java, Spring Boot, and cloud-native microservices.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://github.com/prashantkrt" target="_blank" class="btn btn-solid">⑂ GitHub</a>
+        <a href="https://www.linkedin.com/in/prashant-kumar-tiwary-a7a741161/" target="_blank" class="btn btn-outline">🔗 LinkedIn</a>
+        <a href="#contact" class="btn btn-outline">Contact →</a>
+      </div>
+    </div>
+
+    <div class="avatar-card">
+      <div class="avatar-ring">
+        <div class="avatar-inner">👨‍💻</div>
+      </div>
+      <div class="avatar-name">Prashant Kumar<br>Tiwary</div>
+      <div class="avatar-tag">Java · Spring Boot · AWS</div>
+      <div class="avatar-stat">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">YEARS EXPERIENCE</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+  <div class="sec-label">Tech Stack</div>
+  <div class="sec-title">Skills &amp; <span>Expertise</span></div>
+
+  <div class="cat-group fi">
+    <div class="cat-header">
+      <span class="cat-icon">💻</span>
+      <span class="cat-title">Languages</span>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-chip"><span class="t-icon">☕</span><span class="t-name">Java</span></div>
+      <div class="tech-chip"><span class="t-icon">🌐</span><span class="t-name">JavaScript</span></div>
+      <div class="tech-chip"><span class="t-icon">🔷</span><span class="t-name">TypeScript</span></div>
+      <div class="tech-chip"><span class="t-icon">🏷️</span><span class="t-name">HTML &amp; CSS</span></div>
+    </div>
+  </div>
+
+  <div class="cat-group fi">
+    <div class="cat-header">
+      <span class="cat-icon">🧩</span>
+      <span class="cat-title">Frameworks</span>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-chip"><span class="t-icon">🌿</span><span class="t-name">Spring Boot</span></div>
+      <div class="tech-chip"><span class="t-icon">🔐</span><span class="t-name">Spring Security</span></div>
+      <div class="tech-chip"><span class="t-icon">⚡</span><span class="t-name">Spring WebFlux</span></div>
+      <div class="tech-chip"><span class="t-icon">⚛️</span><span class="t-name">ReactJS</span></div>
+      <div class="tech-chip"><span class="t-icon">🔄</span><span class="t-name">Project Reactor</span></div>
+      <div class="tech-chip"><span class="t-icon">🌊</span><span class="t-name">Reactive Streams</span></div>
+    </div>
+  </div>
+
+  <div class="cat-group fi">
+    <div class="cat-header">
+      <span class="cat-icon">🗄️</span>
+      <span class="cat-title">Databases &amp; Messaging</span>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-chip"><span class="t-icon">🐘</span><span class="t-name">PostgreSQL</span></div>
+      <div class="tech-chip"><span class="t-icon">🐬</span><span class="t-name">MySQL</span></div>
+      <div class="tech-chip"><span class="t-icon">🍃</span><span class="t-name">MongoDB</span></div>
+      <div class="tech-chip"><span class="t-icon">🔴</span><span class="t-name">Redis</span></div>
+      <div class="tech-chip"><span class="t-icon">📨</span><span class="t-name">Apache Kafka</span></div>
+      <div class="tech-chip"><span class="t-icon">🐇</span><span class="t-name">RabbitMQ</span></div>
+    </div>
+  </div>
+
+  <div class="cat-group fi">
+    <div class="cat-header">
+      <span class="cat-icon">☁️</span>
+      <span class="cat-title">Cloud &amp; DevOps</span>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-chip"><span class="t-icon">🟠</span><span class="t-name">AWS</span></div>
+      <div class="tech-chip"><span class="t-icon">🔵</span><span class="t-name">GCP</span></div>
+      <div class="tech-chip"><span class="t-icon">🐳</span><span class="t-name">Docker</span></div>
+      <div class="tech-chip"><span class="t-icon">☸️</span><span class="t-name">Kubernetes</span></div>
+      <div class="tech-chip"><span class="t-icon">🔧</span><span class="t-name">Jenkins</span></div>
+      <div class="tech-chip"><span class="t-icon">🤖</span><span class="t-name">GitHub Actions</span></div>
+    </div>
+  </div>
+
+  <div class="cat-group fi">
+    <div class="cat-header">
+      <span class="cat-icon">🛠️</span>
+      <span class="cat-title">Tools &amp; Testing</span>
+      <div class="cat-line"></div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-chip"><span class="t-icon">🐙</span><span class="t-name">Git &amp; GitHub</span></div>
+      <div class="tech-chip"><span class="t-icon">📮</span><span class="t-name">Postman</span></div>
+      <div class="tech-chip"><span class="t-icon">📦</span><span class="t-name">Maven</span></div>
+      <div class="tech-chip"><span class="t-icon">🐘</span><span class="t-name">Gradle</span></div>
+      <div class="tech-chip"><span class="t-icon">🧪</span><span class="t-name">JUnit</span></div>
+      <div class="tech-chip"><span class="t-icon">🎭</span><span class="t-name">Mockito</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section">
+  <div class="sec-label">What I Do</div>
+  <div class="sec-title">Professional <span>Experience</span></div>
+  <div class="exp-grid">
+    <div class="exp-card fi">
+      <div class="ec-icon">🏗️</div>
+      <h3>Backend Engineering</h3>
+      <p>Designing and building scalable backend services using Java 17+, Spring Boot and Microservices architecture. REST &amp; reactive APIs with Spring WebFlux and Project Reactor.</p>
+      <div class="ec-tags">
+        <span class="ec-tag">Java</span>
+        <span class="ec-tag">Spring Boot</span>
+        <span class="ec-tag">WebFlux</span>
+        <span class="ec-tag">REST APIs</span>
+      </div>
+    </div>
+    <div class="exp-card fi">
+      <div class="ec-icon">☁️</div>
+      <h3>Cloud &amp; DevOps</h3>
+      <p>End-to-end AWS deployments — ECS, ECR, Lambda, Elastic Beanstalk, CloudFormation. CI/CD automation with CodeBuild, CodeDeploy, Jenkins and GitHub Actions.</p>
+      <div class="ec-tags">
+        <span class="ec-tag">AWS</span>
+        <span class="ec-tag">Docker</span>
+        <span class="ec-tag">Kubernetes</span>
+        <span class="ec-tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="exp-card fi">
+      <div class="ec-icon">⚡</div>
+      <h3>Event-Driven Systems</h3>
+      <p>Building reliable distributed systems with Apache Kafka and RabbitMQ. Producer-consumer patterns, topic partitioning, offset management and dead-letter queues.</p>
+      <div class="ec-tags">
+        <span class="ec-tag">Kafka</span>
+        <span class="ec-tag">RabbitMQ</span>
+        <span class="ec-tag">Async</span>
+        <span class="ec-tag">Distributed</span>
+      </div>
+    </div>
+    <div class="exp-card fi">
+      <div class="ec-icon">🔐</div>
+      <h3>Security &amp; Auth</h3>
+      <p>Implementing authentication and authorisation with Spring Security, JWT, OAuth2 and RBAC patterns across microservice boundaries with API Gateway integration.</p>
+      <div class="ec-tags">
+        <span class="ec-tag">Spring Security</span>
+        <span class="ec-tag">JWT</span>
+        <span class="ec-tag">OAuth2</span>
+        <span class="ec-tag">RBAC</span>
+      </div>
+    </div>
+    <div class="exp-card fi">
+      <div class="ec-icon">🗄️</div>
+      <h3>Data Layer Design</h3>
+      <p>PostgreSQL and MySQL for transactional workloads, MongoDB for flexible documents, Redis for caching and distributed session management, GraphQL for flexible APIs.</p>
+      <div class="ec-tags">
+        <span class="ec-tag">PostgreSQL</span>
+        <span class="ec-tag">MongoDB</span>
+        <span class="ec-tag">Redis</span>
+        <span class="ec-tag">GraphQL</span>
+      </div>
+    </div>
+    <div class="exp-card fi">
+      <div class="ec-icon">📐</div>
+      <h3>System Design</h3>
+      <p>Architecting high-availability microservices with service discovery, circuit breakers, rate limiting, and observability through distributed tracing and structured logging.</p>
+      <div class="ec-tags">
+        <span class="ec-tag">Microservices</span>
+        <span class="ec-tag">Resilience4j</span>
+        <span class="ec-tag">Observability</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="sec-label">Featured Work</div>
+  <div class="sec-title">Highlighted <span>Projects</span></div>
+  <div class="proj-grid">
+    <div class="proj-card fi">
+      <div class="proj-header">
+        <div class="proj-icon">🏭</div>
+        <a href="https://github.com/prashantkrt" target="_blank" class="proj-link">↗ GitHub</a>
+      </div>
+      <h3>Supply Chain Platform</h3>
+      <p>Enterprise-grade microservices platform for supply chain management. Event-driven architecture with Kafka for real-time inventory and order processing at scale.</p>
+      <div class="proj-stack">
+        <span class="proj-tag">Spring Boot</span>
+        <span class="proj-tag">Kafka</span>
+        <span class="proj-tag">PostgreSQL</span>
+        <span class="proj-tag">AWS ECS</span>
+      </div>
+    </div>
+    <div class="proj-card fi">
+      <div class="proj-header">
+        <div class="proj-icon">🔄</div>
+        <a href="https://github.com/prashantkrt" target="_blank" class="proj-link">↗ GitHub</a>
+      </div>
+      <h3>Reactive Product Aggregator</h3>
+      <p>WebFlux-based reactive aggregator service. Non-blocking API orchestration across multiple upstream services with backpressure handling and streaming responses.</p>
+      <div class="proj-stack">
+        <span class="proj-tag">Spring WebFlux</span>
+        <span class="proj-tag">Project Reactor</span>
+        <span class="proj-tag">Redis</span>
+        <span class="proj-tag">Docker</span>
+      </div>
+    </div>
+    <div class="proj-card fi">
+      <div class="proj-header">
+        <div class="proj-icon">☁️</div>
+        <a href="https://github.com/prashantkrt" target="_blank" class="proj-link">↗ GitHub</a>
+      </div>
+      <h3>AWS Cloud Deployments</h3>
+      <p>Full-stack cloud infrastructure implementations — ECS, ECR, Lambda, Elastic Beanstalk and CloudFormation templates with complete CI/CD pipeline automation.</p>
+      <div class="proj-stack">
+        <span class="proj-tag">AWS</span>
+        <span class="proj-tag">CloudFormation</span>
+        <span class="proj-tag">Lambda</span>
+        <span class="proj-tag">CodeBuild</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section">
+  <div class="sec-label">Academic Background</div>
+  <div class="sec-title">Education</div>
+  <div class="edu-card fi">
+    <div class="edu-icon">🎓</div>
+    <div class="edu-body">
+      <div class="edu-degree">B.Tech in Computer Science &amp; Engineering</div>
+      <div class="edu-school">University of Petroleum and Energy Studies</div>
+      <div class="edu-desc">Studied core computer science fundamentals — data structures, algorithms, operating systems, databases and distributed systems — building the foundation for a career in backend engineering.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+  <div class="sec-label">Get In Touch</div>
+  <div class="sec-title">Let's <span>Connect</span></div>
+  <div class="contact-row fi">
+    <div class="contact-left">
+      <h3>Open to exciting roles</h3>
+      <p>I'm always interested in senior backend, cloud engineering, or architecture positions where I can design systems that scale. Let's talk!</p>
+      <div class="contact-links">
+        <a href="mailto:prashanttiwary10@gmail.com" class="cl-item">
+          <span class="cl-icon">📧</span>
+          prashanttiwary10@gmail.com
+        </a>
+        <a href="https://github.com/prashantkrt" target="_blank" class="cl-item">
+          <span class="cl-icon">⑂</span>
+          github.com/prashantkrt
+        </a>
+        <a href="https://www.linkedin.com/in/prashant-kumar-tiwary-a7a741161/" target="_blank" class="cl-item">
+          <span class="cl-icon">🔗</span>
+          linkedin.com/in/prashant-kumar-tiwary
+        </a>
+      </div>
+    </div>
+    <div class="open-box">
+      <h4>✦ Interested In</h4>
+      <ul class="open-list">
+        <li>Senior Java / Spring Boot Engineering</li>
+        <li>AWS Cloud &amp; Platform Engineering</li>
+        <li>Microservices Architecture &amp; Design</li>
+        <li>Distributed Systems &amp; System Design</li>
+        <li>DevOps &amp; Infrastructure Automation</li>
+        <li>Open Source Contribution</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <a href="#">Prashant Kumar Tiwary</a> · Java Backend Developer · Built with HTML &amp; CSS</p>
+</footer>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fi').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
