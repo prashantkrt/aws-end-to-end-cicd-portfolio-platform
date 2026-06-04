@@ -1,16 +1,17 @@
-# S3 Static Website Deployment using GitHub + CodeBuild
+# AWS CodePipeline + CodeBuild + S3 Static Website Deployment
 
 ## Project Overview
 
-This project demonstrates a simple CI/CD pipeline for deploying a static website using:
+This project demonstrates an end-to-end CI/CD pipeline for deploying a static website using:
 
 * GitHub Repository
 * GitHub Webhook
+* AWS CodePipeline
 * AWS CodeBuild
 * Amazon S3
 * S3 Static Website Hosting
 
-Whenever code is pushed to GitHub, CodeBuild is automatically triggered through a GitHub webhook. CodeBuild then uploads the latest website files to an S3 bucket, which serves the website through S3 Static Website Hosting.
+Whenever code is pushed to GitHub, AWS CodePipeline is automatically triggered. CodePipeline downloads the source code, invokes AWS CodeBuild to package the website files into a build artifact, and then deploys the artifact to an Amazon S3 bucket configured for Static Website Hosting.
 
 ---
 
@@ -27,9 +28,13 @@ GitHub Repository
 GitHub Webhook
     │
     ▼
-AWS CodeBuild
+AWS CodePipeline
     │
-    │ Build & Deploy
+    ├── Source Stage
+    │
+    ├── Build Stage (CodeBuild)
+    │
+    └── Deploy Stage
     ▼
 Amazon S3 Bucket
     │
@@ -38,6 +43,25 @@ Static Website Hosting
     │
     ▼
 Browser
+```
+
+---
+
+# Repository Structure
+
+```text
+aws-cicd-codepipeline-s3-portfolio-app
+│
+├── buildspec.yml
+├── README.md
+│
+└── src
+    └── main
+        └── webapp
+            ├── index.html
+            ├── css
+            ├── js
+            └── images
 ```
 
 ---
@@ -57,10 +81,10 @@ phases:
     commands:
       - echo "Preparing static website files"
 
-  post_build:
-    commands:
-      - echo "Uploading website files to S3"
-      - aws s3 cp src/main/webapp/ s3://my-portfolio-webapp-bucket/ --recursive
+artifacts:
+  files:
+    - '**/*'
+  base-directory: 'src/main/webapp'
 ```
 
 ---
@@ -77,136 +101,277 @@ src/main/webapp/
 
 ---
 
-# What CodeBuild Does
-
-CodeBuild will:
+# CI/CD Flow
 
 ```text
-1. Clone the GitHub repository.
+Developer
+    │
+    ▼
+GitHub Repository
+    │
+    │ Push Code
+    ▼
+GitHub Webhook
+    │
+    ▼
+AWS CodePipeline
+    │
+    ▼
+Source Stage
+    │
+    ▼
+SourceArtifact
+    │
+    ▼
+Build Stage (CodeBuild)
+    │
+    ▼
+BuildArtifact
+    │
+    ▼
+Deploy Stage
+    │
+    ▼
+my-portfolio-webapp-bucket
+    │
+    ▼
+S3 Static Website Hosting
+    │
+    ▼
+Browser
+```
 
-2. Execute the install phase.
+---
 
-3. Execute the build phase.
+# What Happens During Pipeline Execution
 
-4. Collect website files from:
+## Step 1 - Source Stage
+
+CodePipeline downloads source code from GitHub.
+
+Input:
+
+```text
+GitHub Repository
+```
+
+Output:
+
+```text
+SourceArtifact
+```
+
+Flow:
+
+```text
+GitHub
+    │
+    ▼
+SourceArtifact
+```
+
+---
+
+## Step 2 - Build Stage (CodeBuild)
+
+CodeBuild receives SourceArtifact.
+
+CodeBuild executes:
+
+```text
+buildspec.yml
+```
+
+CodeBuild:
+
+```text
+1. Downloads SourceArtifact
+
+2. Executes Install Phase
+
+3. Executes Build Phase
+
+4. Collects files from:
 
    src/main/webapp
 
-   Examples:
-   - index.html
-   - css/
-   - js/
-   - images/
+5. Packages website files
 
-5. Execute the post_build phase.
+6. Creates:
 
-6. Upload files to S3 using:
+   BuildArtifact
 
-   aws s3 cp src/main/webapp/ \
-   s3://my-portfolio-webapp-bucket/ \
-   --recursive
+7. Returns BuildArtifact to CodePipeline
+```
 
-7. Store files inside:
+Flow:
+
+```text
+SourceArtifact
+      │
+      ▼
+AWS CodeBuild
+      │
+      ▼
+BuildArtifact
+```
+
+---
+
+## Step 3 - Deploy Stage
+
+CodePipeline Deploy Stage receives BuildArtifact.
+
+Deploy Stage:
+
+```text
+1. Extracts BuildArtifact
+
+2. Copies files to:
 
    my-portfolio-webapp-bucket
-   ├── index.html
-   ├── css/
-   ├── js/
-   └── images/
 
-8. S3 Static Website Hosting serves the files.
+3. Overwrites previous website files
 
-9. Users access the website through a browser.
+4. Makes latest version available
+```
+
+Flow:
+
+```text
+BuildArtifact
+      │
+      ▼
+CodePipeline Deploy Stage
+      │
+      ▼
+my-portfolio-webapp-bucket
 ```
 
 ---
 
-# Build Lifecycle
+# What Does CodeBuild Actually Do?
 
-## Install Phase
+CodeBuild does NOT deploy to S3.
 
-```yaml
-install:
-  commands:
-    - echo "Nothing to install"
-```
-
-Purpose:
+CodeBuild only:
 
 ```text
-Prepare build environment.
+Build
+Package
+Create Artifact
+Return Artifact
 ```
 
-Since this project is a static website:
+Output:
 
 ```text
-No Maven
-No Gradle
-No Spring Boot Packaging
-No NodeJS Build
-No Compilation
-```
-
----
-
-## Build Phase
-
-```yaml
-build:
-  commands:
-    - echo "Preparing static website files"
-```
-
-Purpose:
-
-```text
-Validate and prepare website files.
-```
-
----
-
-## Post Build Phase
-
-```yaml
-post_build:
-  commands:
-    - aws s3 cp src/main/webapp/ s3://my-portfolio-webapp-bucket/ --recursive
-```
-
-Purpose:
-
-```text
-Deploy website files to S3.
+BuildArtifact
 ```
 
 Example:
 
 ```text
-src/main/webapp/index.html
+index.html
+css/
+js/
+images/
+```
+
+are packaged into:
+
+```text
+BuildArtifact
+```
+
+and returned to CodePipeline.
+
+---
+
+# What Does CodePipeline Actually Do?
+
+CodePipeline orchestrates the entire workflow.
+
+Responsibilities:
+
+```text
+Source Management
+
+Artifact Management
+
+Build Orchestration
+
+Deployment Orchestration
+```
+
+Flow:
+
+```text
+Source Stage
       │
       ▼
-s3://my-portfolio-webapp-bucket/index.html
+Build Stage
+      │
+      ▼
+Deploy Stage
 ```
 
 ---
 
-# Automatic Build Trigger
+# Why Do We Need Artifacts?
 
-GitHub Webhook is configured.
+Artifacts are packages passed between pipeline stages.
 
-Whenever code is pushed:
+## SourceArtifact
+
+Created by:
 
 ```text
-git push
-    │
-    ▼
-GitHub Webhook
-    │
-    ▼
-AWS CodeBuild Triggered
+Source Stage
 ```
 
-No manual build execution is required.
+Contains:
+
+```text
+Entire GitHub Repository
+```
+
+Used by:
+
+```text
+CodeBuild
+```
+
+---
+
+## BuildArtifact
+
+Created by:
+
+```text
+CodeBuild
+```
+
+Contains:
+
+```text
+Website Files
+```
+
+Examples:
+
+```text
+index.html
+css/
+js/
+images/
+```
+
+Used by:
+
+```text
+Deploy Stage
+```
 
 ---
 
@@ -218,7 +383,7 @@ Bucket Name:
 my-portfolio-webapp-bucket
 ```
 
-Example contents:
+Example Contents:
 
 ```text
 my-portfolio-webapp-bucket
@@ -232,117 +397,23 @@ my-portfolio-webapp-bucket
 
 # Why Do We Need IAM Permissions?
 
-There are two actors interacting with S3.
+There are three actors interacting with AWS resources.
 
 ---
 
-# Actor 1 - AWS CodeBuild
+# Actor 1 - AWS CodePipeline
 
-CodeBuild uploads website files to S3.
-
-Flow:
+Responsibilities:
 
 ```text
-CodeBuild
-    │
-    ▼
-Upload Files
-    │
-    ▼
-S3 Bucket
+Download Source Code
+
+Pass Artifacts Between Stages
+
+Deploy Files To S3
 ```
 
-Required Permissions:
-
-```text
-s3:PutObject
-s3:GetObject
-s3:ListBucket
-```
-
-These permissions are granted through the:
-
-```text
-CodeBuild Service Role
-```
-
-Example:
-
-```text
-codebuild-my-portfolio-service-role
-```
-
----
-
-# CodeBuild IAM Policy
-
-```json
-{
-  "Effect": "Allow",
-  "Action": [
-    "s3:PutObject",
-    "s3:GetObject",
-    "s3:ListBucket"
-  ],
-  "Resource": [
-    "arn:aws:s3:::my-portfolio-webapp-bucket",
-    "arn:aws:s3:::my-portfolio-webapp-bucket/*"
-  ]
-}
-```
-
----
-
-# Why Are There Two Resources?
-
-## Bucket ARN
-
-```text
-arn:aws:s3:::my-portfolio-webapp-bucket
-```
-
-Represents:
-
-```text
-The Bucket Itself
-```
-
-Used for:
-
-```text
-s3:ListBucket
-```
-
-Example:
-
-```text
-Show me all files inside the bucket.
-```
-
----
-
-## Object ARN
-
-```text
-arn:aws:s3:::my-portfolio-webapp-bucket/*
-```
-
-Represents:
-
-```text
-All files inside the bucket.
-```
-
-Examples:
-
-```text
-index.html
-css/style.css
-js/app.js
-images/logo.png
-```
-
-Used for:
+Typical Permissions:
 
 ```text
 s3:GetObject
@@ -352,69 +423,59 @@ s3:DeleteObject
 
 ---
 
-# Easy Way To Remember
+# Actor 2 - AWS CodeBuild
+
+Responsibilities:
 
 ```text
-Bucket
-=
-arn:aws:s3:::bucket-name
+Build Project
 
-Objects
-=
-arn:aws:s3:::bucket-name/*
+Create BuildArtifact
+
+Upload Logs
 ```
 
-Examples:
+Typical Permissions:
 
 ```text
-s3:ListBucket  → Bucket ARN
+logs:CreateLogGroup
+logs:CreateLogStream
+logs:PutLogEvents
 
-s3:GetObject   → Object ARN
+s3:GetObject
+s3:PutObject
+```
 
-s3:PutObject   → Object ARN
+Used for:
 
-s3:DeleteObject → Object ARN
+```text
+CodePipeline Artifact Bucket
 ```
 
 ---
 
-# Why Do We Need a Bucket Policy?
+# Actor 3 - Website Visitor
 
-CodeBuild uploads files successfully because it authenticates using an IAM Role.
+Responsibilities:
 
-However, website visitors are different.
+```text
+Access Website Files
+```
 
----
-
-# Actor 2 - Website Visitor
-
-When someone opens the website:
+Flow:
 
 ```text
 Browser
     │
     ▼
-Request index.html
-    │
-    ▼
-S3 Bucket
+S3 Static Website
 ```
 
-The browser is not authenticated with AWS.
-
-Without a bucket policy:
+Without permission:
 
 ```text
-Browser
-    │
-    ▼
-S3 Bucket
-    │
-    ▼
 403 Access Denied
 ```
-
-because anonymous users cannot read S3 objects.
 
 ---
 
@@ -437,7 +498,37 @@ because anonymous users cannot read S3 objects.
 
 ---
 
-# Bucket Policy Explained
+# Why Is The Bucket Policy Required?
+
+Website visitors are not authenticated AWS users.
+
+Without the policy:
+
+```text
+Browser
+    │
+    ▼
+S3 Bucket
+    │
+    ▼
+403 Access Denied
+```
+
+With the policy:
+
+```text
+Browser
+    │
+    ▼
+S3 Bucket
+    │
+    ▼
+Website Files Returned
+```
+
+---
+
+# Bucket Policy Breakdown
 
 ## Principal
 
@@ -448,17 +539,17 @@ because anonymous users cannot read S3 objects.
 Meaning:
 
 ```text
-Anyone on the internet.
+Anyone on the Internet
 ```
 
 Examples:
 
 ```text
-Chrome Browser
-Firefox Browser
-Edge Browser
+Chrome
+Firefox
+Safari
+Edge
 Mobile Browser
-Any Internet User
 ```
 
 ---
@@ -496,25 +587,26 @@ logo.png
 Meaning:
 
 ```text
-All objects inside the bucket.
-```
-
-Examples:
-
-```text
-index.html
-css/style.css
-js/app.js
-images/logo.png
+All files inside the bucket
 ```
 
 ---
 
-# Why Doesn't The Bucket Policy Mention CodeBuild?
+# Why Doesn't The Bucket Policy Mention CodeBuild or CodePipeline?
 
-Because CodeBuild authenticates using IAM.
+Because AWS services authenticate using IAM Roles.
 
 Flow:
+
+```text
+CodePipeline
+    │
+    ▼
+IAM Role
+    │
+    ▼
+S3
+```
 
 ```text
 CodeBuild
@@ -526,69 +618,48 @@ IAM Role
 S3
 ```
 
-AWS already knows who CodeBuild is.
+AWS already knows who these services are.
 
-Therefore:
-
-```text
-No public access is required for CodeBuild.
-```
-
----
-
-# Permission Summary
-
-## CodeBuild Needs
-
-```text
-s3:PutObject
-s3:GetObject
-s3:ListBucket
-```
-
-Purpose:
-
-```text
-Upload and manage website files.
-```
-
----
-
-## Browser Needs
-
-```text
-s3:GetObject
-```
-
-Purpose:
-
-```text
-Download website files.
-```
+Public access is only required for website visitors.
 
 ---
 
 # Final Deployment Flow
 
 ```text
-GitHub
-   │
-   │ Push Code
-   ▼
+Developer
+    │
+    ▼
+GitHub Repository
+    │
+    ▼
 GitHub Webhook
-   │
-   ▼
-AWS CodeBuild
-   │
-   │ Upload Files To S3
-   ▼
+    │
+    ▼
+AWS CodePipeline
+    │
+    ▼
+Source Stage
+    │
+    ▼
+SourceArtifact
+    │
+    ▼
+Build Stage (CodeBuild)
+    │
+    ▼
+BuildArtifact
+    │
+    ▼
+Deploy Stage
+    │
+    ▼
 my-portfolio-webapp-bucket
-   │
-   │ Public Read Access
-   ▼
+    │
+    ▼
 S3 Static Website Hosting
-   │
-   ▼
+    │
+    ▼
 Users Access Website
 ```
 
@@ -597,23 +668,25 @@ Users Access Website
 # Key Learning Outcomes
 
 ```text
-GitHub Webhook
-→ Automatically triggers CodeBuild
+GitHub Webhooks
 
-CodeBuild
-→ Builds and deploys website files
+AWS CodePipeline
 
-IAM Role
-→ Allows CodeBuild to access S3
+AWS CodeBuild
 
-Bucket Policy
-→ Allows browsers to access website files
+BuildSpec Configuration
+
+Artifact Management
+
+IAM Roles
+
+IAM Policies
+
+S3 Bucket Policies
 
 S3 Static Website Hosting
-→ Serves website content to users
 
-AWS CLI
-→ Deploys files using:
+Source → Build → Deploy Workflow
 
-aws s3 cp --recursive
+CI/CD Pipeline Design
 ```
